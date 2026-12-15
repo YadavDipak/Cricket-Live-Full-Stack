@@ -496,6 +496,8 @@ backend/src/services/cricketService.js
 
 Code:
 
+The app's service follows the provider's `info.totalRows` and fetches each page using `offset`, combining the results before caching. This allows Test, ODI, and T20 matches beyond the first page to appear.
+
 ```javascript
 const axios = require("axios");
 
@@ -870,7 +872,7 @@ Code:
 ```javascript
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const cricketApi = axios.create({
   baseURL: API_URL,
@@ -1723,32 +1725,18 @@ to the browser.
 During local development:
 
 ```javascript
-const API_URL = "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL;
 ```
 
-For production, use an environment variable.
+Set `VITE_API_URL` to the reachable backend URL. For local development, create `frontend/.env.local` with `VITE_API_URL=http://localhost:5000/api`. For production, configure it as `https://YOUR-BACKEND-DOMAIN/api`.
 
-Example frontend environment file:
-
-```text
-frontend/.env.local
-```
+Local frontend environment file (`frontend/.env.local`):
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Then:
-
-```javascript
-const API_URL = import.meta.env.VITE_API_URL;
-```
-
-For production, configure:
-
-```text
-VITE_API_URL=https://YOUR-BACKEND-DOMAIN/api
-```
+For production, configure `VITE_API_URL=https://YOUR-BACKEND-DOMAIN/api` in the frontend hosting environment. Restart the frontend dev server after changing a local value.
 
 Important:
 
